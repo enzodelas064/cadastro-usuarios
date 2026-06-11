@@ -145,7 +145,7 @@ app.post("/users", async (req, res) => {
       - Os campos são name, email e password_hash
       - Use parâmetros para evitar concatenar valores diretamente no SQL
     */
-    await db.prepare("INSERT INTO users (name,email,password_hash) VALUES"(?,?,?)").run(name,email,password)
+    await db.prepare("INSERT INTO users (name,email,password_hash) VALUES (?,?,?)").run(name,email,password)
 
     return res.status(201).json({
       message: "Usuário criado com sucesso."
@@ -172,6 +172,5 @@ app.post("/users", async (req, res) => {
 app.listen(
   3000,
   () => {
-    console.log("servidor está rodando em https://localhost:3000";
-      
-  }
+    console.log("servidor está rodando em https://localhost:3000");  
+  })
